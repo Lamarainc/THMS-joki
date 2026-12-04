@@ -1,0 +1,2029 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THMS JOKI — Pricelist Joki Genshin Impact</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #f5f5f2;
+      --bg-card: #ffffff;
+      --border: #111111;
+      --text: #111111;
+      --muted: #5a5a66;
+      --pink: #e64d94;
+      --mint: #b9f3c6;
+      --yellow: #ffe27a;
+      --coral: #ff9c9c;
+      --lavender: #ece6ff;
+      --sky: #cfeaff;
+      --peach: #ffd8b5;
+      --shadow-sm: 3px 3px 0px #111111;
+      --shadow-md: 5px 5px 0px #111111;
+      --shadow-lg: 8px 8px 0px #111111;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-page);
+      background-image: radial-gradient(#d8d8d0 1px, transparent 1px);
+      background-size: 22px 22px;
+      color: var(--text);
+      padding: 20px 14px 120px;
+      line-height: 1.45;
+    }
+
+    .board {
+      max-width: 1220px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border: 3px solid var(--border);
+      border-radius: 28px;
+      box-shadow: var(--shadow-lg);
+      padding: 26px 26px 28px;
+    }
+
+    /* HEADER */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 2.5px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand-title {
+      font-size: clamp(1.7rem, 3vw, 2.3rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+
+    .brand-title span {
+      color: var(--pink);
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border: 2px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: var(--yellow);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      justify-content: flex-end;
+      min-width: 260px;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 16px;
+      box-shadow: var(--shadow-sm);
+      flex: 1;
+      max-width: 310px;
+    }
+
+    .search-box input {
+      border: none;
+      outline: none;
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+      background: transparent;
+    }
+
+    .tg-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--text);
+      background: var(--sky);
+      border: 2px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.12s ease;
+    }
+
+    .tg-pill:hover {
+      transform: translate(-1px, -1px);
+    }
+
+    /* PROMO & SPECIAL PACKAGE SECTION */
+    .promo-section {
+      background: linear-gradient(135deg, #fff7d6 0%, #ffe8f0 100%);
+      border: 2.5px solid var(--border);
+      border-radius: 22px;
+      box-shadow: var(--shadow-md);
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+
+    .promo-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .promo-subtitle {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .promo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .promo-card {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow-sm);
+      padding: 14px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      position: relative;
+    }
+
+    .promo-card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 5px 5px 0px #111;
+    }
+
+    .promo-card.selected {
+      background: var(--mint);
+    }
+
+    .promo-tag {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 3px 10px;
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      background: var(--coral);
+      text-transform: uppercase;
+    }
+
+    .promo-name {
+      font-size: 0.98rem;
+      font-weight: 800;
+    }
+
+    .promo-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .promo-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .price-strike {
+      font-size: 0.78rem;
+      color: #888;
+      text-decoration: line-through;
+      margin-right: 6px;
+      font-weight: 600;
+    }
+
+    /* CATEGORY FILTER NAV */
+    .filter-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .filter-btn {
+      font-family: inherit;
+      cursor: pointer;
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      transition: all 0.12s ease;
+    }
+
+    .filter-btn:hover {
+      background: var(--lavender);
+    }
+
+    .filter-btn.active {
+      background: var(--border);
+      color: #fff;
+      box-shadow: 2px 2px 0px var(--pink);
+    }
+
+    /* CATALOG BENTO GRID */
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 1024px) {
+      .catalog-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 680px) {
+      .board {
+        padding: 16px 14px 20px;
+        border-radius: 22px;
+      }
+      .catalog-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .catalog-card {
+      background: #fff;
+      border: 2.5px solid var(--border);
+      border-radius: 22px;
+      box-shadow: var(--shadow-md);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .catalog-card.span-2 {
+      grid-column: span 2;
+    }
+
+    @media (max-width: 680px) {
+      .catalog-card.span-2 {
+        grid-column: span 1;
+      }
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .card-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border: 2px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .bg-mint { background: var(--mint); }
+    .bg-yellow { background: var(--yellow); }
+    .bg-coral { background: var(--coral); }
+    .bg-lavender { background: var(--lavender); }
+    .bg-sky { background: var(--sky); }
+    .bg-peach { background: var(--peach); }
+
+    .card-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: #f8f8f5;
+      border: 1.5px dashed #bbb;
+      border-radius: 12px;
+      padding: 8px 11px;
+      font-weight: 600;
+    }
+
+    .sub-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .sub-tab {
+      font-family: inherit;
+      cursor: pointer;
+      padding: 5px 11px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      border: 1.8px solid var(--border);
+      border-radius: 999px;
+      background: #fff;
+      transition: all 0.12s ease;
+    }
+
+    .sub-tab.active {
+      background: var(--yellow);
+      box-shadow: 2px 2px 0px #111;
+    }
+
+    .item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .item-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 440px) {
+      .item-grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .service-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border: 2px solid #e7e7e2;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all 0.13s ease;
+      background: #fff;
+      user-select: none;
+    }
+
+    .service-item:hover {
+      border-color: var(--border);
+      background: #fcfcfa;
+    }
+
+    .service-item.selected {
+      border-color: var(--border);
+      background: var(--mint);
+      box-shadow: 2px 2px 0px #111;
+    }
+
+    .service-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .service-name {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .service-sub {
+      font-size: 0.73rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .service-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .price-pill {
+      padding: 4px 11px;
+      border: 1.8px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      background: #fff;
+      white-space: nowrap;
+    }
+
+    .service-item.selected .price-pill {
+      background: var(--yellow);
+    }
+
+    .service-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 4px;
+      padding: 12px 10px;
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 3px 3px 0px #111;
+      cursor: pointer;
+      background: #fff;
+      transition: all 0.13s ease;
+      user-select: none;
+    }
+
+    .service-box:hover {
+      transform: translate(-1px, -1px);
+      background: #fffdf2;
+    }
+
+    .service-box.selected {
+      background: var(--mint);
+      transform: translate(1px, 1px);
+      box-shadow: 1.5px 1.5px 0px #111;
+    }
+
+    .service-box .box-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .service-box.selected .box-title {
+      color: var(--text);
+    }
+
+    .service-box .box-price {
+      font-size: 0.96rem;
+      font-weight: 800;
+    }
+
+    /* QTY STEPPER */
+    .qty-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #fff;
+      border: 1.8px solid var(--border);
+      border-radius: 999px;
+      padding: 2px 4px;
+      margin-top: 2px;
+    }
+
+    .qty-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      background: var(--yellow);
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+
+    .qty-btn:hover {
+      background: var(--coral);
+    }
+
+    .qty-input {
+      width: 34px;
+      text-align: center;
+      border: none;
+      outline: none;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 800;
+      background: transparent;
+    }
+
+    /* FOOTER BAR */
+    .board-footer {
+      margin-top: 26px;
+      background: var(--mint);
+      border: 2.5px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow-md);
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .footer-info {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .payment-pill {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .btn-primary {
+      font-family: inherit;
+      cursor: pointer;
+      background: var(--coral);
+      color: var(--text);
+      border: 2.5px solid var(--border);
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.12s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-align: center;
+    }
+
+    .btn-primary:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 5px 5px 0px #111;
+    }
+
+    .btn-primary:active {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0px #111;
+    }
+
+    /* STICKY FLOATING CART BAR */
+    .floating-cart {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 28px);
+      max-width: 760px;
+      background: #111111;
+      color: #ffffff;
+      border: 2.5px solid #111111;
+      border-radius: 22px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.22);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 90;
+    }
+
+    .cart-summary-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .cart-count-text {
+      font-size: 0.78rem;
+      color: #d4d4dc;
+      font-weight: 600;
+    }
+
+    .cart-total-text {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--yellow);
+    }
+
+    .cart-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-clear {
+      font-family: inherit;
+      cursor: pointer;
+      background: #2b2b2b;
+      color: #fff;
+      border: 1.5px solid #555;
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .btn-clear:hover {
+      background: #444;
+    }
+
+    /* MODAL CHECKOUT */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 17, 17, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #fff;
+      border: 3px solid var(--border);
+      border-radius: 26px;
+      box-shadow: var(--shadow-lg);
+      width: 100%;
+      max-width: 660px;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 22px;
+      position: relative;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .modal-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      background: var(--coral);
+      font-size: 1.1rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .order-items-box {
+      background: #fafaf7;
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 16px;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+
+    .order-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 0;
+      border-bottom: 1px dashed #d5d5d0;
+      font-size: 0.84rem;
+    }
+
+    .order-row:last-child {
+      border-bottom: none;
+    }
+
+    .remove-item-btn {
+      border: none;
+      background: #ffe1e1;
+      color: #b80000;
+      font-weight: 800;
+      border-radius: 8px;
+      padding: 3px 8px;
+      cursor: pointer;
+      font-size: 0.75rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 520px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .form-group input,
+    .form-group select {
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 10px 12px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      outline: none;
+      background: #fff;
+      transition: all 0.15s ease;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      background: #fffef2;
+      box-shadow: 3px 3px 0px var(--yellow);
+    }
+
+    .form-group input.input-error {
+      border-color: #e11d48;
+      background: #fff1f2;
+      box-shadow: 3px 3px 0px #fda4af;
+    }
+
+    /* TEXTAREA PREVIEW (Agar salin sinkron bekerja 100% di semua browser/HP) */
+    .format-preview-box {
+      display: block;
+      width: 100%;
+      min-height: 190px;
+      resize: vertical;
+      background: #18181b;
+      color: #f4f4f5;
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      line-height: 1.5;
+      margin-bottom: 14px;
+      outline: none;
+    }
+
+    .step-guide {
+      background: var(--yellow);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .modal-cta-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 520px) {
+      .modal-cta-group {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .btn-copy {
+      background: var(--mint);
+    }
+
+    .btn-telegram {
+      background: var(--sky);
+    }
+
+    .toast {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-120px);
+      background: #111;
+      color: #fff;
+      border: 2px solid var(--yellow);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      z-index: 200;
+      transition: transform 0.25s ease;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+      text-align: center;
+      max-width: calc(100% - 32px);
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .empty-search {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 36px 20px;
+      border: 2px dashed #bbb;
+      border-radius: 18px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toast" id="toast">Berhasil disalin!</div>
+
+  <main class="board">
+    <!-- HEADER -->
+    <header class="header">
+      <div class="brand-group">
+        <div class="brand-title">THMS <span>JOKI</span></div>
+        <div class="pill-badge">GENSHIN SERVICE</div>
+      </div>
+
+      <div class="header-actions">
+        <div class="search-box">
+          <span>🔍</span>
+          <input type="text" id="searchInput" placeholder="Cari joki (explore, culus, quest...)" />
+        </div>
+        <a href="https://t.me/rthemis" target="_blank" rel="noopener noreferrer" class="tg-pill">
+          ✈️ On Telegram @rthemis
+        </a>
+      </div>
+    </header>
+
+    <!-- PROMO & SPECIAL PACKAGE SECTION -->
+    <section class="promo-section" id="promoSection">
+      <div class="promo-top">
+        <div class="brand-group">
+          <span class="card-pill bg-coral">🔥 PROMO & DISKON</span>
+          <span class="card-pill bg-yellow">✨ SPECIAL PACKAGE</span>
+        </div>
+        <div class="promo-subtitle">Klik paket di bawah untuk langsung masuk ke keranjang orderan!</div>
+      </div>
+      <div class="promo-grid" id="promoGrid"></div>
+    </section>
+
+    <!-- CATEGORY FILTER -->
+    <nav class="filter-nav" id="filterNav"></nav>
+
+    <!-- SEPARATED CATALOG CARDS -->
+    <section class="catalog-grid" id="catalogGrid"></section>
+
+    <!-- FOOTER BAR -->
+    <footer class="board-footer">
+      <div class="footer-info">
+        <span>✈️ Telegram Order: <strong>@rthemis</strong></span>
+        <span>🛡️ Aman, Cepat & Terpercaya</span>
+        <span class="payment-pill">BCA • BRI • DANA • QRIS</span>
+      </div>
+      <button class="btn-primary" id="footerOrderBtn">PESAN JOKI SEKARANG</button>
+    </footer>
+  </main>
+
+  <!-- STICKY FLOATING CART BAR -->
+  <div class="floating-cart" id="floatingCart">
+    <div class="cart-summary-left">
+      <div class="cart-count-text" id="cartCountText">Belum ada joki yang dipilih</div>
+      <div class="cart-total-text" id="cartTotalText">Total: Rp 0</div>
+    </div>
+    <div class="cart-actions">
+      <button class="btn-clear" id="clearCartBtn" style="display:none;">Reset</button>
+      <button class="btn-primary" id="openCheckoutBtn">Order & Isi Format</button>
+    </div>
+  </div>
+
+  <!-- CHECKOUT & ORDER FORMAT MODAL -->
+  <div class="modal-backdrop" id="checkoutModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <span class="card-pill bg-mint">📝 FORM ORDER THMS JOKI</span>
+        </div>
+        <button class="modal-close" id="closeModalBtn" aria-label="Tutup">✕</button>
+      </div>
+
+      <!-- LIST OF SELECTED ITEMS -->
+      <div class="order-items-box" id="modalOrderList"></div>
+
+      <!-- BUYER DATA FORM -->
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="inputNama">Atas nama *</label>
+          <input type="text" id="inputNama" placeholder="Nama kamu / nama panggilan" />
+        </div>
+        <div class="form-group">
+          <label for="inputServer">Server *</label>
+          <select id="inputServer">
+            <option value="Asia">Asia</option>
+            <option value="America">America</option>
+            <option value="Europe">Europe</option>
+            <option value="TW, HK, MO">TW, HK, MO</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="inputEmail">Email / USN *</label>
+          <input type="text" id="inputEmail" placeholder="Email atau username HoYoverse" />
+        </div>
+        <div class="form-group">
+          <label for="inputPw">Password (Pw) *</label>
+          <input type="text" id="inputPw" placeholder="Password akun" />
+        </div>
+        <div class="form-group full">
+          <label for="inputNote">Catatan tambahan (Opsional)</label>
+          <input type="text" id="inputNote" placeholder="Contoh: Nama karakter/weapon, request resin, quest spesifik, dll." />
+        </div>
+      </div>
+
+      <!-- FORMAT PREVIEW -->
+      <div class="step-guide">
+        📌 <strong>Cara Order:</strong> Lengkapi data di atas → klik <strong>1. Salin Format Order</strong> → lalu klik <strong>2. Kirim ke Telegram (@rthemis)</strong> dan tempel (paste) format di chat untuk pembayaran & proses joki!
+      </div>
+
+      <textarea class="format-preview-box" id="formatPreview" readonly aria-label="Preview Format Order"></textarea>
+
+      <div class="modal-cta-group">
+        <button type="button" class="btn-primary btn-copy" id="copyFormatBtn">📋 1. Salin Format Order</button>
+        <a href="https://t.me/rthemis" target="_blank" rel="noopener noreferrer" class="btn-primary btn-telegram" id="goTelegramBtn">
+          ✈️ 2. Kirim ke Telegram @rthemis
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. DATA PROMO & SPECIAL PACKAGE
+    // =========================================================================
+    const PROMO_DATA = [
+      {
+        id: 'promo-build-full',
+        tag: 'DISKON 15K',
+        name: 'Special Package: Full Build Char + Weapon',
+        desc: 'Ascension Char 1-90 (Include Mora & Wits) + Ascension Weapon 1-90',
+        originalPrice: 135000,
+        price: 120000
+      },
+      {
+        id: 'promo-gacha-hemat',
+        tag: 'HEMAT 5K',
+        name: 'Paket Siap Gacha + Rawat',
+        desc: '20 IF (3.200 Primo) + Rawat Akun Weekly (Daily, Resin, BP, Ekspedisi)',
+        originalPrice: 65000,
+        price: 60000
+      },
+      {
+        id: 'promo-mond-liyue',
+        tag: 'DISKON 25K',
+        name: 'Special Explore Mondstadt + Liyue 100%',
+        desc: 'Full Explore 2 Region sekaligus (All Culus, Chest, Quest Prasyarat, TP)',
+        originalPrice: 280000,
+        price: 255000
+      },
+      {
+        id: 'promo-monthly-bonus',
+        tag: 'BEST SELLER',
+        name: 'Paket Rawat Bulanan + Open Map 1 Region',
+        desc: 'Rawat Akun Monthly (30 Hari) + Open Map (All TP, Seven, Domain)',
+        originalPrice: 68000,
+        price: 60000
+      }
+    ];
+
+    // =========================================================================
+    // 2. DATA KATALOG LENGKAP
+    // =========================================================================
+    const CATALOG_DATA = [
+      {
+        id: 'rawat-akun',
+        title: 'Rawat Akun',
+        pillClass: 'bg-mint',
+        layout: 'list',
+        note: 'Include: resin bebas request tempat habisin, daily, bp, ekspedisi, material local. (Event + fee)',
+        groups: [
+          {
+            label: 'Paket Rawat',
+            items: [
+              { id: 'rawat-daily', name: 'Daily', price: 3000, priceLabel: '3k' },
+              { id: 'rawat-weekly', name: 'Weekly', price: 15000, priceLabel: '15k' },
+              { id: 'rawat-monthly', name: 'Monthly', price: 50000, priceLabel: '50k' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'if-primo',
+        title: 'Intertwined Fate / Primo',
+        pillClass: 'bg-yellow',
+        layout: 'list',
+        note: '⏱️ Estimasi 5-6 jam per 10 IF. Berlaku kelipatan tergantung kondisi akun.',
+        groups: [
+          {
+            label: 'Paket IF / Primo',
+            items: [
+              { id: 'if-1', name: '1 IF / 160 Primo', price: 2500, priceLabel: '2.5k' },
+              { id: 'if-10', name: '10 IF / 1.600 Primo', price: 25000, priceLabel: '25k' },
+              { id: 'if-20', name: '20 IF / 3.200 Primo', price: 50000, priceLabel: '50k' },
+              { id: 'if-30', name: '30 IF / 4.800 Primo', price: 75000, priceLabel: '75k' },
+              { id: 'if-40', name: '40 IF / 6.400 Primo', price: 100000, priceLabel: '100k' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'open-map',
+        title: 'Open Map',
+        pillClass: 'bg-sky',
+        layout: 'grid',
+        note: 'Include: all teleport, the seven, domain.',
+        groups: [
+          {
+            label: 'Region',
+            items: [
+              { id: 'om-mond', name: 'Mondstadt', price: 10000, priceLabel: '10k' },
+              { id: 'om-liyue', name: 'Liyue', price: 15000, priceLabel: '15k' },
+              { id: 'om-sumeru-forest', name: 'Sumeru Forest', price: 10000, priceLabel: '10k' },
+              { id: 'om-fontaine', name: 'Fontaine', price: 18000, priceLabel: '18k' },
+              { id: 'om-natlan', name: 'Natlan', price: 18000, priceLabel: '18k' },
+              { id: 'om-nodkrai', name: 'Nod Krai', price: 15000, priceLabel: '15k' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'culus',
+        title: 'Oculus / Culus',
+        pillClass: 'bg-yellow',
+        layout: 'list',
+        note: 'Pilih "Full Price" untuk all-in atau "Per-1 PCS" untuk kekurangan culus tertentu.',
+        groups: [
+          {
+            label: 'Full Price (All-In)',
+            items: [
+              { id: 'cul-full-anemo', name: 'Anemoculus (Full)', price: 18000, priceLabel: '18k' },
+              { id: 'cul-full-geo', name: 'Geoculus (Full)', price: 28000, priceLabel: '28k' },
+              { id: 'cul-full-electro', name: 'Electroculus (Full)', price: 35000, priceLabel: '35k' },
+              { id: 'cul-full-dendro', name: 'Dendroculus (Full)', price: 95000, priceLabel: '95k' },
+              { id: 'cul-full-hydro', name: 'Hydroculus (Full)', price: 40000, priceLabel: '40k' },
+              { id: 'cul-full-pyro', name: 'Pyroculus (Full)', price: 50000, priceLabel: '50k' },
+              { id: 'cul-full-luno', name: 'Lunoculus (Full)', price: 45000, priceLabel: '45k' },
+              { id: 'cul-full-cryo', name: 'Cryoculus (Full)', price: 44000, priceLabel: '44k' }
+            ]
+          },
+          {
+            label: 'Per-1 PCS',
+            items: [
+              { id: 'cul-1-anemo', name: 'Anemoculus (Per 1 pcs)', price: 500, priceLabel: '500p', isPerPcs: true },
+              { id: 'cul-1-geo', name: 'Geoculus (Per 1 pcs)', price: 500, priceLabel: '500p', isPerPcs: true },
+              { id: 'cul-1-electro', name: 'Electroculus (Per 1 pcs)', price: 600, priceLabel: '600p', isPerPcs: true },
+              { id: 'cul-1-dendro', name: 'Dendroculus (Per 1 pcs)', price: 800, priceLabel: '800p', isPerPcs: true },
+              { id: 'cul-1-hydro', name: 'Hydroculus (Per 1 pcs)', price: 800, priceLabel: '800p', isPerPcs: true },
+              { id: 'cul-1-pyro', name: 'Pyroculus (Per 1 pcs)', price: 800, priceLabel: '800p', isPerPcs: true },
+              { id: 'cul-1-luno', name: 'Lunoculus (Per 1 pcs)', price: 800, priceLabel: '800p', isPerPcs: true },
+              { id: 'cul-1-cryo', name: 'Cryoculus (Per 1 pcs)', price: 800, priceLabel: '800p', isPerPcs: true }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'explore',
+        title: 'Explore 100%',
+        pillClass: 'bg-coral',
+        layout: 'grid',
+        span2: true,
+        note: '📦 Include: All culus, All chest, Quest prasyarat, Any quest, Any achievement, Teleport, Domain, The seven, Free material.',
+        groups: [
+          {
+            label: 'Map Region',
+            items: [
+              { id: 'exp-snezhnaya', name: 'Snezhnaya', price: 350000, priceLabel: '350k' },
+              { id: 'exp-nodkrai', name: 'Nod Krai', price: 300000, priceLabel: '300k' },
+              { id: 'exp-natlan', name: 'Natlan', price: 300000, priceLabel: '300k' },
+              { id: 'exp-fontaine', name: 'Fontaine', price: 380000, priceLabel: '380k' },
+              { id: 'exp-sumeru-all', name: 'Sumeru (Full)', price: 500000, priceLabel: '500k' },
+              { id: 'exp-sumeru-desert', name: 'Sumeru (Desert)', price: 300000, priceLabel: '300k' },
+              { id: 'exp-sumeru-forest', name: 'Sumeru (Forest)', price: 200000, priceLabel: '200k' },
+              { id: 'exp-inazuma', name: 'Inazuma', price: 200000, priceLabel: '200k' },
+              { id: 'exp-liyue', name: 'Liyue', price: 180000, priceLabel: '180k' },
+              { id: 'exp-mondstadt', name: 'Mondstadt', price: 100000, priceLabel: '100k' }
+            ]
+          },
+          {
+            label: 'Per-Banner',
+            items: [
+              { id: 'exp-b-70', name: 'Snezhnaya 7.0', price: 250000, priceLabel: '250k' },
+              { id: 'exp-b-72', name: 'Snezhnaya 7.2', price: 110000, priceLabel: '110k' },
+              { id: 'exp-b-60', name: 'Nod Krai 6.0', price: 130000, priceLabel: '130k' },
+              { id: 'exp-b-63', name: 'Nod Krai 6.3', price: 100000, priceLabel: '100k' },
+              { id: 'exp-b-67', name: 'Nod Krai 6.7', price: 100000, priceLabel: '100k' },
+              { id: 'exp-b-50', name: 'Natlan 5.0', price: 135000, priceLabel: '135k' },
+              { id: 'exp-b-52', name: 'Natlan 5.2', price: 105000, priceLabel: '105k' },
+              { id: 'exp-b-55', name: 'Natlan 5.5', price: 70000, priceLabel: '70k' },
+              { id: 'exp-b-58', name: 'Natlan 5.8', price: 75000, priceLabel: '75k' },
+              { id: 'exp-b-65', name: 'Mondstadt 6.5', price: 70000, priceLabel: '70k' }
+            ]
+          },
+          {
+            label: 'Per-Wilayah',
+            items: [
+              { id: 'exp-w-space', name: 'Temple of Space', price: 55000, priceLabel: '55k' },
+              { id: 'exp-w-windrest', name: 'Windrest Peak', price: 20000, priceLabel: '20k' },
+              { id: 'exp-w-dragonspine', name: 'Dragonspine', price: 70000, priceLabel: '70k' },
+              { id: 'exp-w-enkanomiya', name: 'Enkanomiya', price: 70000, priceLabel: '70k' },
+              { id: 'exp-w-chasm', name: 'The Chasm', price: 70000, priceLabel: '70k' },
+              { id: 'exp-w-atocpan', name: 'Atocpan', price: 25000, priceLabel: '25k' },
+              { id: 'exp-w-ancient', name: 'Ancient Sacred Mountain', price: 50000, priceLabel: '50k' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'ascension-talent',
+        title: 'Ascension & Up Talent',
+        pillClass: 'bg-mint',
+        layout: 'list',
+        span2: true,
+        note: 'Pilih kategori tab: Ascension Character (Mats Only / Include Mora Wits), Weapon, atau Up Talent (mats only, no include weekly boss).',
+        groups: [
+          {
+            label: 'Char (Mats Only)',
+            items: [
+              { id: 'asc-m-190', name: 'Ascension Char 1-90 (Mats Only)', price: 60000, priceLabel: '60k' },
+              { id: 'asc-m-2040', name: 'Ascension Char 20/40 (Mats Only)', price: 2000, priceLabel: '2k' },
+              { id: 'asc-m-4050', name: 'Ascension Char 40/50 (Mats Only)', price: 5000, priceLabel: '5k' },
+              { id: 'asc-m-5060', name: 'Ascension Char 50/60 (Mats Only)', price: 7000, priceLabel: '7k' },
+              { id: 'asc-m-6070', name: 'Ascension Char 60/70 (Mats Only)', price: 10000, priceLabel: '10k' },
+              { id: 'asc-m-7080', name: 'Ascension Char 70/80 (Mats Only)', price: 18000, priceLabel: '18k' },
+              { id: 'asc-m-8090', name: 'Ascension Char 80/90 (Mats Only)', price: 25000, priceLabel: '25k' }
+            ]
+          },
+          {
+            label: 'Char (Inc Mora Wits)',
+            items: [
+              { id: 'asc-mw-190', name: 'Ascension Char 1-90 (Inc Mora Wits)', price: 75000, priceLabel: '75k' },
+              { id: 'asc-mw-120', name: 'Ascension Char 1-20 (Inc Mora Wits)', price: 3000, priceLabel: '3k' },
+              { id: 'asc-mw-2040', name: 'Ascension Char 20-40 (Inc Mora Wits)', price: 5000, priceLabel: '5k' },
+              { id: 'asc-mw-4050', name: 'Ascension Char 40-50 (Inc Mora Wits)', price: 7000, priceLabel: '7k' },
+              { id: 'asc-mw-5060', name: 'Ascension Char 50-60 (Inc Mora Wits)', price: 10000, priceLabel: '10k' },
+              { id: 'asc-mw-6070', name: 'Ascension Char 60-70 (Inc Mora Wits)', price: 13000, priceLabel: '13k' },
+              { id: 'asc-mw-7080', name: 'Ascension Char 70-80 (Inc Mora Wits)', price: 20000, priceLabel: '20k' },
+              { id: 'asc-mw-8090', name: 'Ascension Char 80-90 (Inc Mora Wits)', price: 30000, priceLabel: '30k' }
+            ]
+          },
+          {
+            label: 'Ascension Weapon',
+            items: [
+              { id: 'asc-wp-190', name: 'Ascension Weapon 1-90', price: 60000, priceLabel: '60k' },
+              { id: 'asc-wp-140', name: 'Ascension Weapon 1-40', price: 2000, priceLabel: '2k' },
+              { id: 'asc-wp-4050', name: 'Ascension Weapon 40-50', price: 5000, priceLabel: '5k' },
+              { id: 'asc-wp-5060', name: 'Ascension Weapon 50-60', price: 7000, priceLabel: '7k' },
+              { id: 'asc-wp-6070', name: 'Ascension Weapon 60-70', price: 10000, priceLabel: '10k' },
+              { id: 'asc-wp-7080', name: 'Ascension Weapon 70-80', price: 18000, priceLabel: '18k' },
+              { id: 'asc-wp-8090', name: 'Ascension Weapon 80-90', price: 25000, priceLabel: '25k' }
+            ]
+          },
+          {
+            label: 'Up Talent',
+            items: [
+              { id: 'tal-110', name: 'Up Talent Lv 1-10', price: 65000, priceLabel: '65k' },
+              { id: 'tal-2', name: 'Up Talent Lv 2', price: 2000, priceLabel: '2k' },
+              { id: 'tal-3', name: 'Up Talent Lv 3', price: 3000, priceLabel: '3k' },
+              { id: 'tal-4', name: 'Up Talent Lv 4', price: 4000, priceLabel: '4k' },
+              { id: 'tal-5', name: 'Up Talent Lv 5', price: 6000, priceLabel: '6k' },
+              { id: 'tal-6', name: 'Up Talent Lv 6', price: 8000, priceLabel: '8k' },
+              { id: 'tal-7', name: 'Up Talent Lv 7', price: 10000, priceLabel: '10k' },
+              { id: 'tal-8', name: 'Up Talent Lv 8', price: 12000, priceLabel: '12k' },
+              { id: 'tal-9', name: 'Up Talent Lv 9', price: 14000, priceLabel: '14k' },
+              { id: 'tal-10', name: 'Up Talent Lv 10', price: 16000, priceLabel: '16k' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'material',
+        title: 'Material Farming',
+        pillClass: 'bg-peach',
+        layout: 'list',
+        note: 'Bisa pilih per-1 pcs (atur jumlahnya dengan +/-) atau langsung paket per-100 pcs.',
+        groups: [
+          {
+            label: 'Per-100 PCS',
+            items: [
+              { id: 'mat-100-cf', name: 'Crystalfly (100 pcs)', price: 30000, priceLabel: '30k' },
+              { id: 'mat-100-local', name: 'Local Specialty (100 pcs)', price: 13000, priceLabel: '13k' },
+              { id: 'mat-100-chunks', name: 'Chunks (100 pcs)', price: 13000, priceLabel: '13k' },
+              { id: 'mat-100-magic', name: 'Magical Crystal Chunk (100 pcs)', price: 25000, priceLabel: '25k' },
+              { id: 'mat-100-amethyst', name: 'Amethyst Lump (100 pcs)', price: 35000, priceLabel: '35k' }
+            ]
+          },
+          {
+            label: 'Per-1 PCS',
+            items: [
+              { id: 'mat-1-cf', name: 'Crystalfly (Per 1 pcs)', price: 300, priceLabel: '300p', isPerPcs: true },
+              { id: 'mat-1-local', name: 'Local Specialty (Per 1 pcs)', price: 130, priceLabel: '130p', isPerPcs: true },
+              { id: 'mat-1-chunks', name: 'Chunks (Per 1 pcs)', price: 130, priceLabel: '130p', isPerPcs: true },
+              { id: 'mat-1-magic', name: 'Magical Crystal Chunk (Per 1 pcs)', price: 250, priceLabel: '250p', isPerPcs: true },
+              { id: 'mat-1-amethyst', name: 'Amethyst Lump (Per 1 pcs)', price: 350, priceLabel: '350p', isPerPcs: true }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'archon-quest',
+        title: 'Archon Quest',
+        pillClass: 'bg-lavender',
+        layout: 'list',
+        span2: true,
+        note: 'Pilih Region di tab bawah untuk melihat harga All Clear atau per-Act.',
+        groups: [
+          {
+            label: 'Mondstadt',
+            items: [
+              { id: 'aq-mond-all', name: 'Mondstadt — All Clear', price: 38000, priceLabel: '38k' },
+              { id: 'aq-mond-1', name: 'Mondstadt — Bag 1', price: 15000, priceLabel: '15k' },
+              { id: 'aq-mond-2', name: 'Mondstadt — Bag 2', price: 15000, priceLabel: '15k' },
+              { id: 'aq-mond-3', name: 'Mondstadt — Bag 3', price: 15000, priceLabel: '15k' }
+            ]
+          },
+          {
+            label: 'Liyue',
+            items: [
+              { id: 'aq-liyue-all', name: 'Liyue — All Clear', price: 80000, priceLabel: '80k' },
+              { id: 'aq-liyue-1', name: 'Liyue — Bag 1', price: 15000, priceLabel: '15k' },
+              { id: 'aq-liyue-2', name: 'Liyue — Bag 2', price: 15000, priceLabel: '15k' },
+              { id: 'aq-liyue-3', name: 'Liyue — Bag 3', price: 15000, priceLabel: '15k' },
+              { id: 'aq-liyue-tq1', name: 'Liyue — Travel Quest 1', price: 20000, priceLabel: '20k' },
+              { id: 'aq-liyue-iq2', name: 'Liyue — Interlude Quest 2', price: 25000, priceLabel: '25k' }
+            ]
+          },
+          {
+            label: 'Inazuma',
+            items: [
+              { id: 'aq-ina-all', name: 'Inazuma — All Clear', price: 60000, priceLabel: '60k' },
+              { id: 'aq-ina-pre', name: 'Inazuma — Prelude', price: 10000, priceLabel: '10k' },
+              { id: 'aq-ina-1', name: 'Inazuma — Act 1', price: 20000, priceLabel: '20k' },
+              { id: 'aq-ina-2', name: 'Inazuma — Act 2', price: 20000, priceLabel: '20k' },
+              { id: 'aq-ina-3', name: 'Inazuma — Act 3', price: 25000, priceLabel: '25k' }
+            ]
+          },
+          {
+            label: 'Sumeru',
+            items: [
+              { id: 'aq-sum-all', name: 'Sumeru — All Clear (Inc All)', price: 130000, priceLabel: '130k' },
+              { id: 'aq-sum-actonly', name: 'Sumeru — All Clear Act (Exc Interlude)', price: 85000, priceLabel: '85k' },
+              { id: 'aq-sum-1', name: 'Sumeru — Act 1', price: 17000, priceLabel: '17k' },
+              { id: 'aq-sum-2', name: 'Sumeru — Act 2', price: 17000, priceLabel: '17k' },
+              { id: 'aq-sum-3', name: 'Sumeru — Act 3', price: 17000, priceLabel: '17k' },
+              { id: 'aq-sum-4', name: 'Sumeru — Act 4', price: 22000, priceLabel: '22k' },
+              { id: 'aq-sum-5', name: 'Sumeru — Act 5', price: 27000, priceLabel: '27k' },
+              { id: 'aq-sum-ic3', name: 'Sumeru — Interlude Chapter 3', price: 20000, priceLabel: '20k' },
+              { id: 'aq-sum-ic4', name: 'Sumeru — Interlude Chapter 4', price: 30000, priceLabel: '30k' }
+            ]
+          },
+          {
+            label: 'Fontaine',
+            items: [
+              { id: 'aq-fon-all', name: 'Fontaine — All Clear', price: 140000, priceLabel: '140k' },
+              { id: 'aq-fon-1', name: 'Fontaine — Act 1', price: 25000, priceLabel: '25k' },
+              { id: 'aq-fon-2', name: 'Fontaine — Act 2', price: 25000, priceLabel: '25k' },
+              { id: 'aq-fon-3', name: 'Fontaine — Act 3', price: 25000, priceLabel: '25k' },
+              { id: 'aq-fon-4', name: 'Fontaine — Act 4', price: 25000, priceLabel: '25k' },
+              { id: 'aq-fon-5', name: 'Fontaine — Act 5', price: 25000, priceLabel: '25k' },
+              { id: 'aq-fon-6', name: 'Fontaine — Act 6 (Bedtime Story)', price: 20000, priceLabel: '20k' }
+            ]
+          },
+          {
+            label: 'Natlan',
+            items: [
+              { id: 'aq-nat-all', name: 'Natlan — All Clear (Inc All)', price: 250000, priceLabel: '250k' },
+              { id: 'aq-nat-actonly', name: 'Natlan — All Clear Act (Exc Interlude dll)', price: 130000, priceLabel: '130k' },
+              { id: 'aq-nat-1', name: 'Natlan — Act 1', price: 25000, priceLabel: '25k' },
+              { id: 'aq-nat-2', name: 'Natlan — Act 2', price: 30000, priceLabel: '30k' },
+              { id: 'aq-nat-3', name: 'Natlan — Act 3', price: 25000, priceLabel: '25k' },
+              { id: 'aq-nat-4', name: 'Natlan — Act 4', price: 30000, priceLabel: '30k' },
+              { id: 'aq-nat-5', name: 'Natlan — Act 5', price: 30000, priceLabel: '30k' },
+              { id: 'aq-nat-ic5', name: 'Natlan — Interlude Chapter 5', price: 15000, priceLabel: '15k' },
+              { id: 'aq-nat-ia4', name: 'Natlan — Interlude Act 4', price: 25000, priceLabel: '25k' },
+              { id: 'aq-nat-ia6', name: 'Natlan — Interlude Act 6', price: 25000, priceLabel: '25k' },
+              { id: 'aq-nat-welkin-pre', name: 'Natlan — Song of Welkin Moon: Prelude', price: 25000, priceLabel: '25k' },
+              { id: 'aq-nat-welkin-ch', name: 'Natlan — Song of Welkin Moon: Chapters', price: 40000, priceLabel: '40k' },
+              { id: 'aq-nat-elegy', name: 'Natlan — Elegy of Dust and Lamplight', price: 35000, priceLabel: '35k' }
+            ]
+          },
+          {
+            label: 'Nod Krai',
+            items: [
+              { id: 'aq-nk-all', name: 'Nod Krai — All Clear', price: 230000, priceLabel: '230k' },
+              { id: 'aq-nk-1', name: 'Nod Krai — Act 1', price: 30000, priceLabel: '30k' },
+              { id: 'aq-nk-2', name: 'Nod Krai — Act 2', price: 25000, priceLabel: '25k' },
+              { id: 'aq-nk-3', name: 'Nod Krai — Act 3', price: 20000, priceLabel: '20k' },
+              { id: 'aq-nk-4', name: 'Nod Krai — Act 4', price: 35000, priceLabel: '35k' },
+              { id: 'aq-nk-5', name: 'Nod Krai — Act 5', price: 20000, priceLabel: '20k' },
+              { id: 'aq-nk-6', name: 'Nod Krai — Act 6', price: 25000, priceLabel: '25k' },
+              { id: 'aq-nk-7', name: 'Nod Krai — Act 7', price: 25000, priceLabel: '25k' },
+              { id: 'aq-nk-8', name: 'Nod Krai — Act 8', price: 30000, priceLabel: '30k' },
+              { id: 'aq-nk-9', name: 'Nod Krai — Act 9', price: 35000, priceLabel: '35k' }
+            ]
+          },
+          {
+            label: 'Snezhnaya',
+            items: [
+              { id: 'aq-sn-all', name: 'Snezhnaya — All Clear', price: 150000, priceLabel: '150k' },
+              { id: 'aq-sn-1', name: 'Snezhnaya — Act 1', price: 25000, priceLabel: '25k' },
+              { id: 'aq-sn-2', name: 'Snezhnaya — Act 2', price: 30000, priceLabel: '30k' },
+              { id: 'aq-sn-3', name: 'Snezhnaya — Act 3', price: 30000, priceLabel: '30k' },
+              { id: 'aq-sn-4', name: 'Snezhnaya — Act 4', price: 35000, priceLabel: '35k' },
+              { id: 'aq-sn-5', name: 'Snezhnaya — Act 5', price: 20000, priceLabel: '20k' },
+              { id: 'aq-sn-6', name: 'Snezhnaya — Act 6', price: 25000, priceLabel: '25k' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'story-world',
+        title: 'Story, World Quest & Additional',
+        pillClass: 'bg-lavender',
+        layout: 'list',
+        note: 'Untuk Story Quest, World Quest, Spiral Abyss, Fishing, Event & lainnya: harga tanyakan langsung ke admin Telegram @rthemis.',
+        groups: [
+          {
+            label: 'Tanyakan Langsung',
+            items: [
+              { id: 'add-story', name: 'Story Quest (Custom)', price: 0, priceLabel: 'Tanya Admin', askAdmin: true },
+              { id: 'add-world', name: 'World Quest (Custom)', price: 0, priceLabel: 'Tanya Admin', askAdmin: true },
+              { id: 'add-abyss', name: 'Spiral Abyss / Imaginarium Theater', price: 0, priceLabel: 'Tanya Admin', askAdmin: true },
+              { id: 'add-fishing', name: 'Fishing / Open Statue / Event', price: 0, priceLabel: 'Tanya Admin', askAdmin: true },
+              { id: 'add-other', name: 'Request Joki Lainnya (PM)', price: 0, priceLabel: 'Tanya Admin', askAdmin: true }
+            ]
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 3. STATE MANAGEMENT
+    // =========================================================================
+    const state = {
+      cart: {},
+      activeFilter: 'all',
+      searchQuery: '',
+      activeSubTabs: {}
+    };
+
+    const itemLookup = {};
+    PROMO_DATA.forEach(p => {
+      itemLookup[p.id] = {
+        id: p.id,
+        category: 'Promo / Special Package',
+        name: p.name,
+        price: p.price,
+        askAdmin: false
+      };
+    });
+    CATALOG_DATA.forEach(cat => {
+      state.activeSubTabs[cat.id] = 0;
+      cat.groups.forEach(g => {
+        g.items.forEach(item => {
+          itemLookup[item.id] = {
+            id: item.id,
+            category: cat.title,
+            name: item.name,
+            price: item.price,
+            askAdmin: !!item.askAdmin
+          };
+        });
+      });
+    });
+
+    // =========================================================================
+    // 4. HELPERS
+    // =========================================================================
+    function formatRupiah(num) {
+      return 'Rp ' + Number(num || 0).toLocaleString('id-ID');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => toast.classList.remove('show'), 2800);
+    }
+
+    function toggleItem(itemId) {
+      if (state.cart[itemId]) {
+        delete state.cart[itemId];
+      } else {
+        const meta = itemLookup[itemId];
+        if (!meta) return;
+        state.cart[itemId] = { ...meta, qty: 1 };
+      }
+      renderAll();
+    }
+
+    function updateQty(itemId, deltaOrVal, isDirectInput = false) {
+      const entry = state.cart[itemId];
+      if (!entry) return;
+      let newQty = isDirectInput ? parseInt(deltaOrVal, 10) : entry.qty + deltaOrVal;
+      if (isNaN(newQty) || newQty <= 0) {
+        delete state.cart[itemId];
+      } else {
+        entry.qty = Math.min(9999, newQty);
+      }
+      renderAll();
+    }
+
+    function getCartTotals() {
+      const items = Object.values(state.cart);
+      let totalPrice = 0;
+      let totalQty = 0;
+      let hasAskAdmin = false;
+
+      items.forEach(it => {
+        totalQty += it.qty;
+        if (it.askAdmin) {
+          hasAskAdmin = true;
+        } else {
+          totalPrice += it.price * it.qty;
+        }
+      });
+
+      return { items, totalPrice, totalQty, hasAskAdmin };
+    }
+
+    // =========================================================================
+    // 5. RENDER FUNCTIONS
+    // =========================================================================
+    function renderPromo() {
+      const grid = document.getElementById('promoGrid');
+      const q = state.searchQuery.trim().toLowerCase();
+
+      const filtered = PROMO_DATA.filter(p =>
+        !q || p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q)
+      );
+
+      document.getElementById('promoSection').style.display =
+        (state.activeFilter === 'all' || state.activeFilter === 'promo') && filtered.length > 0
+          ? 'block'
+          : 'none';
+
+      grid.innerHTML = filtered.map(p => {
+        const cartItem = state.cart[p.id];
+        const isSelected = !!cartItem;
+        return `
+          <div class="promo-card ${isSelected ? 'selected' : ''}" onclick="toggleItem('${p.id}')">
+            <div>
+              <span class="promo-tag">${p.tag}</span>
+              <div class="promo-name" style="margin-top:8px;">${isSelected ? '✓ ' : ''}${p.name}</div>
+              <div class="promo-desc" style="margin-top:4px;">${p.desc}</div>
+            </div>
+            <div class="promo-footer">
+              <div>
+                <span class="price-strike">${formatRupiah(p.originalPrice)}</span>
+                <span class="price-pill" style="${isSelected ? 'background:var(--yellow);' : ''}">${formatRupiah(p.price)}</span>
+              </div>
+              ${isSelected ? renderQtyControls(p.id, cartItem.qty) : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderFilterNav() {
+      const nav = document.getElementById('filterNav');
+      const filters = [
+        { id: 'all', label: 'Semua Katalog' },
+        { id: 'promo', label: '🔥 Promo & Paket' },
+        ...CATALOG_DATA.map(c => ({ id: c.id, label: c.title }))
+      ];
+
+      nav.innerHTML = filters.map(f => `
+        <button class="filter-btn ${state.activeFilter === f.id ? 'active' : ''}"
+                onclick="setFilter('${f.id}')">${f.label}</button>
+      `).join('');
+    }
+
+    function renderQtyControls(itemId, qty) {
+      return `
+        <div class="qty-control" onclick="event.stopPropagation()">
+          <button class="qty-btn" onclick="updateQty('${itemId}', -1)">−</button>
+          <input class="qty-input" type="number" min="1" value="${qty}"
+                 onchange="updateQty('${itemId}', this.value, true)" />
+          <button class="qty-btn" onclick="updateQty('${itemId}', 1)">+</button>
+        </div>
+      `;
+    }
+
+    function renderCatalogs() {
+      const grid = document.getElementById('catalogGrid');
+      const q = state.searchQuery.trim().toLowerCase();
+
+      if (state.activeFilter === 'promo') {
+        grid.innerHTML = '';
+        return;
+      }
+
+      const visibleCatalogs = CATALOG_DATA.filter(cat =>
+        state.activeFilter === 'all' || state.activeFilter === cat.id
+      );
+
+      let html = '';
+
+      visibleCatalogs.forEach(cat => {
+        let itemsToDisplay = [];
+        let showTabs = cat.groups.length > 1 && !q;
+
+        if (q) {
+          cat.groups.forEach(g => {
+            g.items.forEach(it => {
+              if (
+                it.name.toLowerCase().includes(q) ||
+                cat.title.toLowerCase().includes(q) ||
+                g.label.toLowerCase().includes(q)
+              ) {
+                itemsToDisplay.push(it);
+              }
+            });
+          });
+          if (itemsToDisplay.length === 0) return;
+        } else {
+          const activeIdx = state.activeSubTabs[cat.id] || 0;
+          itemsToDisplay = cat.groups[activeIdx].items;
+        }
+
+        const spanClass = (cat.span2 && state.activeFilter === 'all') ? 'span-2' : '';
+        const fullWidthStyle = (state.activeFilter !== 'all') ? 'grid-column: 1 / -1;' : '';
+
+        const tabsHtml = showTabs ? `
+          <div class="sub-tabs">
+            ${cat.groups.map((g, idx) => `
+              <button class="sub-tab ${(state.activeSubTabs[cat.id] || 0) === idx ? 'active' : ''}"
+                      onclick="setSubTab('${cat.id}', ${idx})">${g.label}</button>
+            `).join('')}
+          </div>
+        ` : '';
+
+        let itemsHtml = '';
+        if (cat.layout === 'grid') {
+          itemsHtml = `
+            <div class="item-grid-2">
+              ${itemsToDisplay.map(item => {
+                const cartItem = state.cart[item.id];
+                const isSelected = !!cartItem;
+                return `
+                  <div class="service-box ${isSelected ? 'selected' : ''}" onclick="toggleItem('${item.id}')">
+                    <div class="box-title">${isSelected ? '✓ ' : ''}${item.name}</div>
+                    <div class="box-price">${item.priceLabel}</div>
+                    ${isSelected ? renderQtyControls(item.id, cartItem.qty) : ''}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `;
+        } else {
+          itemsHtml = `
+            <div class="item-list">
+              ${itemsToDisplay.map(item => {
+                const cartItem = state.cart[item.id];
+                const isSelected = !!cartItem;
+                return `
+                  <div class="service-item ${isSelected ? 'selected' : ''}" onclick="toggleItem('${item.id}')">
+                    <div class="service-info">
+                      <div class="service-name">${isSelected ? '✓ ' : ''}${item.name}</div>
+                      ${item.isPerPcs ? '<div class="service-sub">Klik lalu atur jumlah pcs</div>' : ''}
+                    </div>
+                    <div class="service-right">
+                      ${isSelected ? renderQtyControls(item.id, cartItem.qty) : ''}
+                      <span class="price-pill">${item.priceLabel}</span>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `;
+        }
+
+        html += `
+          <article class="catalog-card ${spanClass}" style="${fullWidthStyle}">
+            <div class="card-header">
+              <span class="card-pill ${cat.pillClass}">${cat.title}</span>
+            </div>
+            ${cat.note ? `<div class="card-note">${cat.note}</div>` : ''}
+            ${tabsHtml}
+            ${itemsHtml}
+          </article>
+        `;
+      });
+
+      if (!html && q) {
+        html = `<div class="empty-search">Tidak ditemukan layanan dengan kata kunci "<strong>${escapeHtml(q)}</strong>". Coba kata lain ya!</div>`;
+      }
+
+      grid.innerHTML = html;
+    }
+
+    function renderFloatingCart() {
+      const { items, totalPrice, totalQty, hasAskAdmin } = getCartTotals();
+      const countEl = document.getElementById('cartCountText');
+      const totalEl = document.getElementById('cartTotalText');
+      const clearBtn = document.getElementById('clearCartBtn');
+
+      if (items.length === 0) {
+        countEl.textContent = 'Klik layanan di atas untuk mulai order';
+        totalEl.textContent = 'Total: Rp 0';
+        clearBtn.style.display = 'none';
+      } else {
+        countEl.textContent = `${items.length} jenis layanan (${totalQty} item) dipilih`;
+        let totalLabel = formatRupiah(totalPrice);
+        if (hasAskAdmin && totalPrice > 0) totalLabel += ' (+ Tanya Admin)';
+        else if (hasAskAdmin && totalPrice === 0) totalLabel = 'Harga Diskusi Admin';
+        totalEl.textContent = `Total: ${totalLabel}`;
+        clearBtn.style.display = 'inline-block';
+      }
+    }
+
+    function renderModalContent() {
+      const { items, totalPrice, hasAskAdmin } = getCartTotals();
+      const listEl = document.getElementById('modalOrderList');
+
+      if (items.length === 0) {
+        listEl.innerHTML = `<div style="text-align:center; padding:16px; color:#666; font-weight:700;">Keranjang masih kosong. Silakan pilih joki terlebih dahulu!</div>`;
+      } else {
+        listEl.innerHTML = items.map(it => {
+          const subtotal = it.askAdmin ? 'Tanya Admin' : formatRupiah(it.price * it.qty);
+          return `
+            <div class="order-row">
+              <div>
+                <strong>${it.name}</strong>
+                <div style="font-size:0.74rem; color:#666;">${it.category} • Qty: ${it.qty}</div>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
+                <strong>${subtotal}</strong>
+                <button class="remove-item-btn" onclick="toggleItem('${it.id}')">Hapus</button>
+              </div>
+            </div>
+          `;
+        }).join('') + `
+          <div class="order-row" style="border-top:2px solid #111; margin-top:6px; padding-top:10px;">
+            <strong>TOTAL ESTIMASI</strong>
+            <strong style="font-size:1rem; color:#d93680;">
+              ${hasAskAdmin && totalPrice === 0 ? 'Diskusi Admin' : formatRupiah(totalPrice) + (hasAskAdmin ? ' + (Item Tanya Admin)' : '')}
+            </strong>
+          </div>
+        `;
+      }
+
+      updateFormatPreview();
+    }
+
+    function buildOrderText() {
+      const { items, totalPrice, hasAskAdmin } = getCartTotals();
+      const nama = document.getElementById('inputNama').value.trim();
+      const email = document.getElementById('inputEmail').value.trim();
+      const pw = document.getElementById('inputPw').value.trim();
+      const server = document.getElementById('inputServer').value;
+      const note = document.getElementById('inputNote').value.trim();
+
+      const orderLines = items.length > 0
+        ? items.map((it, idx) => {
+            const sub = it.askAdmin ? 'Tanya Admin' : formatRupiah(it.price * it.qty);
+            return `${idx + 1}. [${it.category}] ${it.name} (x${it.qty}) — ${sub}`;
+          }).join('\n')
+        : '- (Belum memilih layanan)';
+
+      let totalStr = formatRupiah(totalPrice);
+      if (hasAskAdmin && totalPrice > 0) totalStr += ' (+ item tanya admin)';
+      if (hasAskAdmin && totalPrice === 0) totalStr = 'Tanyakan Admin';
+
+      let text =
+`Halo Admin THMS JOKI, saya mau order joki Genshin Impact:
+
+=== DETAIL ORDERAN ===
+${orderLines}
+Total: ${totalStr}
+
+=== FORMAT DATA AKUN ===
+Atas nama: ${nama}
+Email/usn: ${email}
+Pw: ${pw}
+Server: ${server}`;
+
+      if (note) {
+        text += `\nCatatan: ${note}`;
+      }
+
+      return text;
+    }
+
+    function updateFormatPreview() {
+      const text = buildOrderText();
+      const previewEl = document.getElementById('formatPreview');
+      previewEl.value = text;
+
+      // Update link Telegram agar otomatis membawa teks format (jika tidak terlalu panjang)
+      const tgBtn = document.getElementById('goTelegramBtn');
+      const encoded = encodeURIComponent(text);
+      if (encoded.length < 1800) {
+        tgBtn.href = `https://t.me/rthemis?text=${encoded}`;
+      } else {
+        tgBtn.href = 'https://t.me/rthemis';
+      }
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function renderAll() {
+      renderPromo();
+      renderFilterNav();
+      renderCatalogs();
+      renderFloatingCart();
+      if (document.getElementById('checkoutModal').classList.contains('open')) {
+        renderModalContent();
+      }
+    }
+
+    // =========================================================================
+    // 6. SISTEM SALIN ANTI-GAGAL (Bekerja di HTTPS, file://, Android, iOS, WebView)
+    // =========================================================================
+    function copyTextSyncFromPreview(text) {
+      const previewEl = document.getElementById('formatPreview');
+      if (previewEl) {
+        try {
+          previewEl.value = text;
+          const hadReadonly = previewEl.hasAttribute('readonly');
+          if (hadReadonly) previewEl.removeAttribute('readonly');
+
+          previewEl.focus({ preventScroll: true });
+          previewEl.select();
+          previewEl.setSelectionRange(0, text.length);
+
+          const ok = document.execCommand('copy');
+
+          if (hadReadonly) previewEl.setAttribute('readonly', '');
+          previewEl.blur();
+          if (window.getSelection) {
+            window.getSelection().removeAllRanges();
+          }
+          if (ok) return true;
+        } catch (err) {
+          // Lanjut ke fallback berikutnya
+        }
+      }
+
+      // Fallback textarea sementara (khusus iOS Safari / WebView tertentu)
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('contenteditable', 'true');
+        ta.style.position = 'fixed';
+        ta.style.top = '0';
+        ta.style.left = '0';
+        ta.style.width = '1px';
+        ta.style.height = '1px';
+        ta.style.opacity = '0.01';
+        ta.style.border = 'none';
+        ta.style.padding = '0';
+        document.body.appendChild(ta);
+
+        ta.focus({ preventScroll: true });
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      } catch (err) {
+        return false;
+      }
+    }
+
+    function copyToClipboardReliable(text) {
+      // 1. Jalankan copy sinkron dulu (agar user-gesture tidak hangus di Safari/WebView/file://)
+      const syncSuccess = copyTextSyncFromPreview(text);
+      if (syncSuccess) {
+        // Sinkronkan juga via modern Clipboard API jika tersedia
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).catch(() => {});
+        }
+        return Promise.resolve(true);
+      }
+
+      // 2. Jika copy sinkron gagal, coba modern Clipboard API
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        return navigator.clipboard.writeText(text)
+          .then(() => true)
+          .catch(() => false);
+      }
+
+      return Promise.resolve(false);
+    }
+
+    function validateOrderForm() {
+      const { items } = getCartTotals();
+      if (items.length === 0) {
+        showToast('Belum ada layanan joki yang dipilih!');
+        return false;
+      }
+
+      const requiredIds = ['inputNama', 'inputEmail', 'inputPw'];
+      let firstEmpty = null;
+
+      requiredIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el.value.trim()) {
+          el.classList.add('input-error');
+          if (!firstEmpty) firstEmpty = el;
+        } else {
+          el.classList.remove('input-error');
+        }
+      });
+
+      if (firstEmpty) {
+        firstEmpty.focus();
+        showToast('Lengkapi Atas nama, Email/usn, dan Pw dulu ya!');
+        return false;
+      }
+
+      return true;
+    }
+
+    // =========================================================================
+    // 7. EVENT HANDLERS
+    // =========================================================================
+    window.setFilter = function(filterId) {
+      state.activeFilter = filterId;
+      renderAll();
+    };
+
+    window.setSubTab = function(catId, idx) {
+      state.activeSubTabs[catId] = idx;
+      renderCatalogs();
+    };
+
+    window.toggleItem = toggleItem;
+    window.updateQty = updateQty;
+
+    document.getElementById('searchInput').addEventListener('input', e => {
+      state.searchQuery = e.target.value;
+      if (state.searchQuery.trim() && state.activeFilter !== 'all') {
+        state.activeFilter = 'all';
+      }
+      renderAll();
+    });
+
+    document.getElementById('clearCartBtn').addEventListener('click', () => {
+      state.cart = {};
+      renderAll();
+      showToast('Keranjang orderan direset');
+    });
+
+    function openCheckoutModal() {
+      const { items } = getCartTotals();
+      if (items.length === 0) {
+        showToast('Pilih minimal 1 layanan joki dulu ya!');
+        return;
+      }
+      document.getElementById('checkoutModal').classList.add('open');
+      renderModalContent();
+    }
+
+    document.getElementById('openCheckoutBtn').addEventListener('click', openCheckoutModal);
+    document.getElementById('footerOrderBtn').addEventListener('click', openCheckoutModal);
+
+    document.getElementById('closeModalBtn').addEventListener('click', () => {
+      document.getElementById('checkoutModal').classList.remove('open');
+    });
+
+    document.getElementById('checkoutModal').addEventListener('click', e => {
+      if (e.target.id === 'checkoutModal') {
+        document.getElementById('checkoutModal').classList.remove('open');
+      }
+    });
+
+    ['inputNama', 'inputEmail', 'inputPw', 'inputServer', 'inputNote'].forEach(id => {
+      const el = document.getElementById(id);
+      el.addEventListener('input', () => {
+        el.classList.remove('input-error');
+        updateFormatPreview();
+      });
+      el.addEventListener('change', () => {
+        el.classList.remove('input-error');
+        updateFormatPreview();
+      });
+    });
+
+    // Klik textarea preview otomatis select semua jika ingin salin manual
+    document.getElementById('formatPreview').addEventListener('click', function() {
+      this.select();
+    });
+
+    // Tombol 1: Salin Format Order
+    document.getElementById('copyFormatBtn').addEventListener('click', () => {
+      if (!validateOrderForm()) return;
+
+      const text = buildOrderText();
+      copyToClipboardReliable(text).then(success => {
+        const btn = document.getElementById('copyFormatBtn');
+        if (success) {
+          showToast('✅ Format berhasil disalin! Klik tombol Telegram untuk kirim.');
+          btn.textContent = '✅ Format Tersalin! Lanjut ke Telegram →';
+          setTimeout(() => {
+            btn.textContent = '📋 1. Salin Format Order';
+          }, 3500);
+        } else {
+          // Jika browser ekstrem benar-benar memblokir clipboard, otomatis blok semua teks
+          const previewEl = document.getElementById('formatPreview');
+          previewEl.focus();
+          previewEl.select();
+          showToast('Teks sudah diblok — tekan Salin / Copy lalu klik Telegram.');
+        }
+      });
+    });
+
+    // Tombol 2: Kirim ke Telegram (validasi + auto salin juga sebelum pindah ke Telegram)
+    document.getElementById('goTelegramBtn').addEventListener('click', (e) => {
+      if (!validateOrderForm()) {
+        e.preventDefault();
+        return;
+      }
+      const text = buildOrderText();
+      updateFormatPreview();
+      copyToClipboardReliable(text);
+      showToast('✈️ Mengarahkan ke Telegram @rthemis...');
+    });
+
+    // Initial Render
+    renderAll();
+  </script>
+</body>
+</html>
